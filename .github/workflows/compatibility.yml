@@ -1,0 +1,16 @@
+name: Windows compatibility tests
+on:
+  push:
+    branches: ['compat/v0.2.8']
+permissions:
+  contents: read
+jobs:
+  stdio:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test source and MCP stdio without a running TINA installation
+        run: python -X utf8 check_source.py
