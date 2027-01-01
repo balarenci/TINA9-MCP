@@ -204,7 +204,9 @@ class DesktopLinkTests(TestCase):
 
     def test_file_only_client_roundtrip(self):
         with TemporaryDirectory() as root:
-            host, client = link.Queue(Path(root)), link.Queue(Path(root))
+            # Windows runners may supply an 8.3 alias for the temporary folder.
+            canonical = Path(root).resolve(strict=True)
+            host, client = link.Queue(canonical), link.Queue(canonical)
             host.publish(live())
             receipt = content(messages(client, True, call(1, "submit", action="ac_b", execute=True))[0])
             item = host.claim(SESSION)

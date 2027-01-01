@@ -25,6 +25,9 @@ jobs:
       - name: Install build dependencies
         run: python -m pip install -r requirements-build.txt
       - name: Check source and stdio on Windows
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
         run: python -B -X utf8 check_source.py
       - name: Build Windows package and exercise the EXE
         run: python -B -X utf8 build_release.py
