@@ -1,0 +1,235 @@
+icon_id,category,hint,model,dialog
+00-00,Basic,Ground,,GND1 - Ground
+00-01,Basic,Voltage Source,,VS1 - Voltage Source
+00-02,Basic,Battery,,V1 - Battery
+00-03,Basic,Voltage Generator,,VG1 - Voltage Generator
+00-04,Basic,Volt Meter,,VM1 - Volt Meter
+00-05,Basic,Ampere Meter,,AM1 - Amper Meter
+00-06,Basic,Resistor,,R1 - Resistor
+00-07,Basic,Potentiometer,,P1 - Potentiometer
+00-08,Basic,Capacitor,,C1 - Capacitor
+00-09,Basic,Inductor,,L1 - Inductor
+00-10,Basic,Nonlinear Inductors,Nonlinear inductor with core catalog,NLC1 - Nonlinear inductor with core catalog
+00-11,Basic,Coupled Inductors,,M1 - Coupled Inductors
+00-12,Basic,Transformers,Coupled Inductors,M1 - Coupled Inductors
+00-13,Basic,Transmission Lines,Lossless Transmission Line,TL1 - Lossless Transmission Line
+00-14,Basic,Switch,,SW-SPST1 - Switch
+00-15,Basic,Bulb,,Light1 - Bulb
+00-16,Basic,Motor,,DCM1 - Motor
+00-17,Basic,Thermistors,NTC Thermistor,NTC1 - NTC Thermistor
+00-18,Basic,Fuse,,F1 - Fuse
+00-19,Basic,Impedance,,Z1 - Two pole with Z parameter
+01-00,Switches,Switch,,SW-SPST1 - Switch
+01-01,Switches,Alternate Switch,,SW-SPDT1 - Alternate switch
+01-02,Switches,High-Low Switch,,SW-HL1 - High-Low Switch
+01-03,Switches,Time-Controlled Switch,,SW1 - Time-Ctld. Switch
+01-04,Switches,Voltage-Controlled Switch,,SW1 - Voltage-Ctld. Switch
+01-05,Switches,Voltage-Controlled Switch with Hysteresis,,SW1 - Voltage-Ctld. Hyst. Switch
+01-06,Switches,Changeover Switch,,SW-DPCO1 - Changeover switch
+01-07,Switches,Open Push Button,,PB-SPSTO1 - Open push button
+01-08,Switches,Closed Push Button,,PB-SPSTC1 - Closed push button
+01-09,Switches,Changeover Push Button,,PB-DPST1 - Changeover push button
+01-10,Switches,Hex KeyPad,,U1 - Hex KeyPad
+01-11,Switches,Hex Key,,Label1 - Hex Key
+01-12,Switches,Ascii Key,,Label1 - Ascii Key
+01-13,Switches,Calculator KeyPad,,Label1 - Calculator KeyPad
+01-14,Switches,Single pole open relay,,RL1 - Single pole open relay
+01-15,Switches,Single pole closed relay,,RL1 - Single pole closed relay
+01-16,Switches,Single pole changeover relay,,RL1 - Single pole changeover relay
+01-17,Switches,Double pole open relay,,RL1 - Double pole open relay
+01-18,Switches,Double pole changeover relay,,RL1 - Double pole changeover relay
+01-19,Switches,Relay Coils,Relay Coil (Circle),CR1 - Relay Coil (Circle)
+01-20,Switches,Relay Switches,Open Relay Switch,FS1 - Open Relay Switch
+01-21,Switches,Connectors,CENT36,C1 - CENT36
+01-22,Switches,DIP Switches,DIP2,DIP2_1 - DIP2
+02-00,Meters,Voltage Pin,,VF1 - Voltage Pin
+02-01,Meters,Volt Meter,,VM1 - Volt Meter
+02-02,Meters,Open Circuit,,VM1 - Open circuit
+02-03,Meters,Volt Arrow,,VM1 - Open circuit
+02-04,Meters,Ampere Meter,,AM1 - Amper Meter
+02-05,Meters,Current Arrow,,AM1 - Current Arrow
+02-06,Meters,Power Meter,,PM1 - Power Meter
+02-07,Meters,Ohmmeter,,ZM1 - Ohmmeter
+02-08,Meters,Impedance Meter,,ZM1 - Impedance Meter
+02-09,Meters,Microphones,Dynamic microphone,Micro1 - Dynamic microphone
+02-10,Meters,Speaker,,SP1 - Loud-speaker
+02-11,Meters,Logic Indicator,,L1 - Logic Indicator
+02-12,Meters,Logic Indicator2,,L1 - Logic Indicator2
+02-13,Meters,Oscilloscopes,Oscilloscope (4 terminals),OSC1 - Oscilloscope (4 terminals)
+02-14,Meters,Signal analysers,Signal Analyser (4 terminals),SA1 - Signal Analyser (4 terminals)
+02-15,Meters,Network analyser,,NA1 - Network Analyser
+02-16,Meters,Multimeters,Multimeter (3 terminals),DMM1 - Multimeter (3 terminals)
+02-17,Meters,TinaLabII,,Tlab1 - TinaLabII
+02-18,Meters,7 Segment Display,,U1 - 7 Segment Display
+02-19,Meters,Hex Display,,Label1 - Hex Display
+02-20,Meters,Ascii Display,,Label1 - Ascii Display
+02-21,Meters,Bus Display,,Label1 - Bus Display
+02-22,Meters,Traffic Light,,TFL1 - Traffic Light
+02-23,Meters,Display 16-bit,,Label1 - Display
+02-24,Meters,LCD Display,,Label1 - LCD Display
+02-25,Meters,Steady State Trigger,,TR1 - Steady State Trigger
+02-26,Meters,Steady State Sensor,,Se1 - Steady State Sensor
+03-00,Sources,Voltage Source,,VS1 - Voltage Source
+03-01,Sources,Battery,,V1 - Battery
+03-02,Sources,Current Source,,IS1 - Current Source
+03-03,Sources,Voltage Generator,,VG1 - Voltage Generator
+03-04,Sources,Current Generator,,IG1 - Current Generator
+03-05,Sources,Controlled Sources,VCVS,VCVS1 - VCVS
+03-06,Sources,Pulse Source,,U1 - Pulse source
+03-07,Sources,Clock,,U1 - Clock
+03-08,Sources,Pulse Source2,,U1 - Pulse source
+03-09,Sources,Clock2,,U1 - Clock
+03-10,Sources,Digital Voltage Source,,U1 - Digital Voltage Source
+03-11,Sources,Digital High Source,,U1 - Digital High Source
+03-12,Sources,Digital Low Source,,U1 - Digital Low Source
+03-13,Sources,Data Generator 4-bit,,U1 - Data Generator 4-bit
+03-14,Sources,Data Generator 8-bit,,U1 - Data Generator 8-bit
+03-15,Sources,Digital Crystal,,U1 - Digital Crystal
+04-00,Semiconductors,Ideal Op. Amplifier,,IOP1 - Ideal Op. Amplifier
+04-01,Semiconductors,Operational Amplifier,,OP1 - Operational amplifier
+04-02,Semiconductors,Diode,,D1 - Diode
+04-03,Semiconductors,Zener Diode,,Z1 - Zener diode
+04-04,Semiconductors,LEDs,LED,LED1 - LED
+04-05,Semiconductors,Varicap Diode,,VD1 - Varicap diode
+04-06,Semiconductors,Schottky Diode,,SD1 - Schottky diode
+04-07,Semiconductors,NPN Bipolar Transistor,,T1 - NPN Bipolar Transistor
+04-08,Semiconductors,PNP Bipolar Transistor,,T1 - PNP Bipolar Transistor
+04-09,Semiconductors,NMOS Enhancement-type,,T1 - NMOS Enhancement-type
+04-10,Semiconductors,PMOS Enhancement-type,,T1 - PMOS Enhancement-type
+04-11,Semiconductors,NMOS Depletion-type,,T1 - NMOS Depletion-type
+04-12,Semiconductors,PMOS Depletion-type,,T1 - PMOS Depletion-type
+04-13,Semiconductors,4 terminal MOSFETs,NMOS Enhancement-type,T1 - NMOS Enhancement-type
+04-14,Semiconductors,Junction FET N-channel,,T1 - Junction FET n-channel
+04-15,Semiconductors,Junction FET P-channel,,T1 - Junction FET p-channel
+04-16,Semiconductors,Thyristor,,U1 - Thyristor
+04-17,Semiconductors,Diac,,U1 - Diac
+04-18,Semiconductors,Triac,,U1 - Triac
+04-19,Semiconductors,Bridge Rectifier,,GR1 - Bridge Rectifier
+04-20,Semiconductors,Diode Arrays,1PS184,DA1 - 1PS184
+04-21,Semiconductors,Basic IC Packages,Timer,U1 - Timer
+05-00,Optoelectronic,Photoresistor,,FR1 - Photoresistor
+05-01,Optoelectronic,LEDs,LED,LED1 - LED
+05-02,Optoelectronic,Photodiode,,FD1 - Photodiode
+05-03,Optoelectronic,2 Terminal Phototransistor,,FT1 - 2 Terminal Phototransistor
+05-04,Optoelectronic,3 Terminal Phototransistor,,FT1 - 3 Terminal Phototransistor
+05-05,Optoelectronic,Solar Cell,,FS1 - Solar Cell
+05-06,Optoelectronic,Optocouplers,MOC223,ODAR1 - MOC223
+06-00,Spice Macros,Operational Amplifiers,AD645A,U1 - AD645A
+06-01,Spice Macros,Difference Amplifiers,INA106E,U1 - INA106E
+06-02,Spice Macros,Fully-Differential Amplifiers,LMH6551,U1 - LMH6551
+06-03,Spice Macros,Instrumentation Amplifiers,AD620A,U1 - AD620A
+06-04,Spice Macros,Comparators,LMC6762A,U1 - LMC6762A
+06-05,Spice Macros,Voltage Regulators,LM120C,U1 - LM120C
+06-06,Spice Macros,Voltage References,AD581J,U1 - AD581J
+06-07,Spice Macros,Buffers,BUF600X1,U1 - BUF600X1
+06-08,Spice Macros,Current Shunt Monitors,INA168,U1 - INA168
+06-09,Spice Macros,SMPS,LM4040B20_TRANS,U1 - LM4040B20_TRANS
+06-10,Spice Macros,Other Components,AD588,U1 - AD588
+06-11,Spice Macros,Timers,MC1455,U1 - MC1455
+06-12,Spice Macros,Interface,MCP2551,U1 - MCP2551
+06-13,Spice Macros,Diodes,BAL99C,D1 - BAL99C
+06-14,Spice Macros,NPN Bipolar Transistors,BC338C,T1 - BC338C
+06-15,Spice Macros,PNP Bipolar Transistors,BC328C,T1 - BC328C
+06-16,Spice Macros,NPN Darlington Transistors,BCX38B,T1 - BCX38B
+06-17,Spice Macros,PNP Darlington Transistors,FZT705,T1 - FZT705
+06-18,Spice Macros,N-channel MOS,014THM,T1 - 014THM
+06-19,Spice Macros,P-channel MOS,0610THM,T1 - 0610THM
+06-20,Spice Macros,N-channel JFET,J2N3459,T1 - J2N3459
+06-21,Spice Macros,P-channel JFET,J2N2609,T1 - J2N2609
+06-22,Spice Macros,IGBT,11GF120KR,Q1 - 11GF120KR
+06-23,Spice Macros,Thyristors,MCTV75P60E1,T1 - MCTV75P60E1
+06-24,Spice Macros,Lossy Capacitor,,C1 - CAPM1
+07-00,Gates,Buffer,,U1 - Buffer
+07-01,Gates,3-state Buffer,,U1 - 3S buffer
+07-02,Gates,Inverter,,U1 - Inverter
+07-03,Gates,Schmidt Inverter,,U1 - Sch-NOTgate
+07-04,Gates,And2 gate,,U1 - And gate
+07-05,Gates,And3 gate,,U1 - And3 gate
+07-06,Gates,And4 gate,,U1 - And4 gate
+07-07,Gates,Or2 gate,,U1 - Or gate
+07-08,Gates,Or3 gate,,U1 - Or3 gate
+07-09,Gates,Or4 gate,,U1 - Or4 gate
+07-10,Gates,Nand2 gate,,U1 - Nand gate
+07-11,Gates,Nand3 gate,,U1 - Nand3 gate
+07-12,Gates,Nand4 gate,,U1 - Nand4 gate
+07-13,Gates,Nor2 gate,,U1 - Nor gate
+07-14,Gates,Nor3 gate,,U1 - Nor3 gate
+07-15,Gates,Nor4 gate,,U1 - Nor4 gate
+07-16,Gates,Xor gate,,U1 - Xor gate
+07-17,Gates,Pull up resistor,,U1 - Pull up resistor
+07-18,Gates,Pull up|down resistor,,PD_1 - Pull up|down resistor
+08-00,Flip-flops,Latch,,U1 - Latch
+08-01,Flip-flops,SR FlipFlop,,U1 - SR FlipFlop
+08-02,Flip-flops,JK FlipFlop,,U1 - JK FlipFlop
+08-03,Flip-flops,JK FlipFlop with preset,,U1 - JK FlipFlop with preset
+08-04,Flip-flops,JK FlipFlop with clear,,U1 - JK FlipFlop with clear
+08-05,Flip-flops,D FlipFlop,,U1 - D FlipFlop
+09-00,Logic ICs-MCUs,Gates,7400  Quad 2-input NAND gates,U1 - 7400 - Quad 2-input NAND gates
+09-01,Logic ICs-MCUs,Flip-flops & Latches,7470  J-K flip-flop with preset and clear,U1 - 7470 - J-K flip-flop with preset and clear
+09-02,Logic ICs-MCUs,Data selectors/multiplexers,74147  10-line to 4-line priority encoder,U1 - 74147 - 10-line to 4-line priority encoder
+09-03,Logic ICs-MCUs,Decoders/demultiplexers,7442  4-line to 10-line decimal decoders,U1 - 7442 - 4-line to 10-line decimal decoders
+09-04,Logic ICs-MCUs,Buffers & Drivers,7406  Hex inverter buffers/drivers 30 V,U1 - 7406 - Hex inverter buffers/drivers 30 V
+09-05,Logic ICs-MCUs,Counters,7490  4-bit decade counter,U1 - 7490 - 4-bit decade counter
+09-06,Logic ICs-MCUs,Registers,7496  5-bit shift register,U1 - 7496 - 5-bit shift register
+09-07,Logic ICs-MCUs,Arithmetic circuits,7482  2-bit full adder,U1 - 7482 - 2-bit full adder
+09-08,Logic ICs-MCUs,Logic comparators,7485  4 bit binary or BCD magnitude comparator,U1 - 7485 - 4 bit binary or BCD magnitude comparator
+09-09,Logic ICs-MCUs,Memory,CMOS RAM  256*4-bit static cmos ram,U1 - CMOS RAM - 256*4-bit static cmos ram
+09-10,Logic ICs-MCUs,Digital Multivibrators,74121  Multivibrator1,U1 - 74121 - Multivibrator1
+09-11,Logic ICs-MCUs,MCU,AT80C32X2,U1 - AT80C32X2
+10-00,AD/DA-555,Ideal ADC,ADC 8-bit,U1 - ADC
+10-01,AD/DA-555,Ideal DAC,DAC 8-bit,U1 - DAC
+10-02,AD/DA-555,Real AD DA,AD7395,U1 - AD7395
+10-03,AD/DA-555,555 Timer,,U1 - Timer
+11-00,RF,Microstrip,,MS1 - Microstrip
+11-01,RF,Microstrip Open Ended,,MS1 - Microstrip Open Ended
+11-02,RF,Microstrip Shorted,,MS1 - Microstrip Shorted
+11-03,RF,NPN RF Bipolar Transistors,BF547/10V10MA,T1 - BF547/10V10MA
+11-04,RF,PNP RF Bipolar Transistors,BF569/-0.5V-0.5MA,T1 - BF569/-0.5V-0.5MA
+11-05,RF,RF Capacitors,GRH110C0G020C50,C1 - GRH110C0G020C50
+11-06,RF,RF Inductors 2P,04CS11N,L1 - 04CS11N
+11-07,RF,RF Inductors 1P,04CS11N,L1 - 04CS11N
+11-08,RF,GaAsFET,CFY30/3.5V15MA,T1 - CFY30/3.5V15MA
+11-09,RF,Pin Diode 1P,BA582/0.3MA,D1 - BA582/0.3MA
+11-10,RF,Pin Diode 2P,BAR80/0.03MA,D1 - BAR80/0.03MA
+11-11,RF,Switching Diode,SMBD914/0.5V,D1 - SMBD914/0.5V
+11-12,RF,RF Varicap Diode,BB419/0V,VD1 - BB419/0V
+12-00,Analog Control,Lag blocks,First order lag,U1 - First order lag
+12-01,Analog Control,Second order lag blocks,Second order lag with damping ratio,U1 - Second order lag with damping ratio
+12-02,Analog Control,Controllers,PD controller,U1 - PD controller
+12-03,Analog Control,Dead time blocks,Transport lag,U1 - Transport lag
+12-04,Analog Control,Add Sub Mult Div,Subtractor,U1 - Subtractor
+12-05,Analog Control,Nonlinear blocks,Voltage limiter,U1 - Voltage limiter
+12-06,Analog Control,VCO,,U1 - Voltage controlled oscillator
+12-07,Analog Control,SVCO,,U1 - Sine wave output voltage controlled oscillator
+12-08,Analog Control,TVCO,,U1 - Triangle wave output voltage controlled oscillator
+12-09,Analog Control,SQVCO,,U1 - Square wave output voltage controlled oscillator
+13-00,Special,Jumper,,J1 - Jumper
+13-01,Special,Macro Pin,,Pin1 - Macro Pin
+13-02,Special,Real time measurement point,,TP1 - Test Point
+13-03,Special,Inductive Coupling,,LC1 - Inductive coupling
+13-04,Special,Magnetic core,,MC1 - Magnetic core
+13-05,Special,Variable Capacitor,,C1 - Variable Capacitor
+13-06,Special,Variable Inductor,,L1 - Variable Inductor
+13-07,Special,Charged Capacitor,,C1 - Charged Capacitor
+13-08,Special,Energy Storing Inductor,,L1 - Energy Storing Inductor
+13-09,Special,Initial Condition1,,IC1 - Initial condition1
+13-10,Special,Initial Condition2,,IC1 - Initial condition2
+13-11,Special,Nodeset1,,NS1 - Nodeset1
+13-12,Special,Nodeset2,,NS1 - Nodeset2
+13-13,Special,Vacuum Tubes,12AU7A,VT1 - 12AU7A
+13-14,Special,Stepper Motor,,MR1 - Stepper Motor
+13-15,Special,Quartz Crystal,HC49S_CY11BS,U1 - HC49S_CY11BS
+13-16,Special,Z matrix,,ZMatrix1 - Four pole with Z matrix
+13-17,Special,G matrix,,YMatrix1 - Four pole with G matrix
+13-18,Special,H matrix,,HMatrix1 - Four pole with H matrix
+13-19,Special,K matrix,,KMatrix1 - Four pole with K matrix
+13-20,Special,A matrix,,AMatrix1 - Four pole with A matrix
+13-21,Special,B matrix,,BMatrix1 - Four pole with B matrix
+13-22,Special,S matrix,,SMatrix1 - Four pole with S matrix
+13-23,Special,Two-pole with S parameter,,S1 - Two pole with S parameter
+13-24,Special,Bridge,Resistor,R1 - Resistor
+13-25,Special,Star,Resistor,R1 - Resistor
+13-26,Special,Delta,Resistor,R1 - Resistor
+13-27,Special,Resistor Networks,RESISTOR-DIP8,R1 - RESISTOR-DIP8
+13-28,Special,Mounting Hole,,MTH1 - Mounting Hole
+13-29,Special,FPGA Pin,,Pin1 - FPGA Pin

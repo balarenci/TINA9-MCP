@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "tina9": {
+      "command": "D:\\Tools\\TINA9-MCP\\TINA9-MCP.exe",
+      "args": [],
+      "env": {
+        "TINA9_WORKSPACE": "D:\\TINA9_Test"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+index,label,visible_icons,sample_pitch_px
+0,Basic,20,33
+1,Switches,23,33
+2,Meters,27,33
+3,Sources,16,33
+4,Semiconductors,22,33
+5,Optoelectronic,7,33
+6,Spice Macros,25,33
+7,Gates,19,33
+8,Flip-flops,6,33
+9,Logic ICs-MCUs,12,33
+10,AD/DA-555,4,33
+11,RF,13,33
+12,Analog Control,10,33
+13,Special,30,33

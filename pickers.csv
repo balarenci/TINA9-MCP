@@ -1,0 +1,81 @@
+icon_id,category,hint,dialog
+00-10,Basic,Nonlinear Inductors,TPartPicker Nonlinear Inductors
+00-12,Basic,Transformers,TPartPicker Transformers
+00-13,Basic,Transmission Lines,TPartPicker Transmission Lines
+00-17,Basic,Thermistors,TPartPicker Thermistors
+01-19,Switches,Relay Coils,TPartPicker Relay Coils
+01-20,Switches,Relay Switches,TPartPicker Relay Switches
+01-21,Switches,Connectors,TMacroPicker Connectors
+01-22,Switches,DIP Switches,TPartPicker DIP Switches
+02-09,Meters,Microphones,TPartPicker Microphones
+02-13,Meters,Oscilloscopes,TPartPicker Oscilloscopes
+02-14,Meters,Signal analysers,TPartPicker Signal analysers
+02-16,Meters,Multimeters,TPartPicker Multimeters
+03-05,Sources,Controlled Sources,TPartPicker Controlled Sources
+04-04,Semiconductors,LEDs,TPartPicker LEDs
+04-13,Semiconductors,4 terminal MOSFETs,TPartPicker 4 terminal MOSFETs
+04-20,Semiconductors,Diode Arrays,TMacroPicker Diode Arrays
+04-21,Semiconductors,Basic IC Packages,TPartPicker Basic IC Packages
+05-01,Optoelectronic,LEDs,TPartPicker LEDs
+05-06,Optoelectronic,Optocouplers,TMacroPicker Optocouplers
+06-00,Spice Macros,Operational Amplifiers,TMacroPicker Operational Amplifiers
+06-01,Spice Macros,Difference Amplifiers,TMacroPicker Difference Amplifiers
+06-02,Spice Macros,Fully-Differential Amplifiers,TMacroPicker Fully-Differential Amplifiers
+06-03,Spice Macros,Instrumentation Amplifiers,TMacroPicker Instrumentation Amplifiers
+06-04,Spice Macros,Comparators,TMacroPicker Comparators
+06-05,Spice Macros,Voltage Regulators,TMacroPicker Voltage Regulators
+06-06,Spice Macros,Voltage References,TMacroPicker Voltage References
+06-07,Spice Macros,Buffers,TMacroPicker Buffers
+06-08,Spice Macros,Current Shunt Monitors,TMacroPicker Current Shunt Monitors
+06-09,Spice Macros,SMPS,TMacroPicker SMPS
+06-10,Spice Macros,Other Components,TMacroPicker Other Components
+06-11,Spice Macros,Timers,TMacroPicker Timers
+06-12,Spice Macros,Interface,TMacroPicker Interface
+06-13,Spice Macros,Diodes,TMacroPicker Diodes
+06-14,Spice Macros,NPN Bipolar Transistors,TMacroPicker NPN Bipolar Transistors
+06-15,Spice Macros,PNP Bipolar Transistors,TMacroPicker PNP Bipolar Transistors
+06-16,Spice Macros,NPN Darlington Transistors,TMacroPicker NPN Darlington Transistors
+06-17,Spice Macros,PNP Darlington Transistors,TMacroPicker PNP Darlington Transistors
+06-18,Spice Macros,N-channel MOS,TMacroPicker N-channel MOS
+06-19,Spice Macros,P-channel MOS,TMacroPicker P-channel MOS
+06-20,Spice Macros,N-channel JFET,TMacroPicker N-channel JFET
+06-21,Spice Macros,P-channel JFET,TMacroPicker P-channel JFET
+06-22,Spice Macros,IGBT,TMacroPicker IGBT
+06-23,Spice Macros,Thyristors,TMacroPicker Thyristors
+09-00,Logic ICs-MCUs,Gates,TPartPicker Gates
+09-01,Logic ICs-MCUs,Flip-flops & Latches,TPartPicker Flip-flops & Latches
+09-02,Logic ICs-MCUs,Data selectors/multiplexers,TPartPicker Data selectors/multiplexers
+09-03,Logic ICs-MCUs,Decoders/demultiplexers,TPartPicker Decoders/demultiplexers
+09-04,Logic ICs-MCUs,Buffers & Drivers,TPartPicker Buffers & Drivers
+09-05,Logic ICs-MCUs,Counters,TPartPicker Counters
+09-06,Logic ICs-MCUs,Registers,TPartPicker Registers
+09-07,Logic ICs-MCUs,Arithmetic circuits,TPartPicker Arithmetic circuits
+09-08,Logic ICs-MCUs,Logic comparators,TPartPicker Logic comparators
+09-09,Logic ICs-MCUs,Memory,TPartPicker Memory
+09-10,Logic ICs-MCUs,Digital Multivibrators,TPartPicker Digital Multivibrators
+09-11,Logic ICs-MCUs,MCU,TMacroPicker MCU
+10-00,AD/DA-555,Ideal ADC,TPartPicker Ideal ADC
+10-01,AD/DA-555,Ideal DAC,TPartPicker Ideal DAC
+10-02,AD/DA-555,Real AD DA,TMacroPicker Real AD DA
+11-03,RF,NPN RF Bipolar Transistors,TMacroPicker NPN RF Bipolar Transistors
+11-04,RF,PNP RF Bipolar Transistors,TMacroPicker PNP RF Bipolar Transistors
+11-05,RF,RF Capacitors,TMacroPicker RF Capacitors
+11-06,RF,RF Inductors 2P,TMacroPicker RF Inductors 2P
+11-07,RF,RF Inductors 1P,TMacroPicker RF Inductors 1P
+11-08,RF,GaAsFET,TMacroPicker GaAsFET
+11-09,RF,Pin Diode 1P,TMacroPicker Pin Diode 1P
+11-10,RF,Pin Diode 2P,TMacroPicker Pin Diode 2P
+11-11,RF,Switching Diode,TMacroPicker Switching Diode
+11-12,RF,RF Varicap Diode,TMacroPicker RF Varicap Diode
+12-00,Analog Control,Lag blocks,TPartPicker Lag blocks
+12-01,Analog Control,Second order lag blocks,TPartPicker Second order lag blocks
+12-02,Analog Control,Controllers,TPartPicker Controllers
+12-03,Analog Control,Dead time blocks,TPartPicker Dead time blocks
+12-04,Analog Control,Add Sub Mult Div,TPartPicker Add Sub Mult Div
+12-05,Analog Control,Nonlinear blocks,TPartPicker Nonlinear blocks
+13-13,Special,Vacuum Tubes,TMacroPicker Vacuum Tubes
+13-15,Special,Quartz Crystal,TMacroPicker Quartz Crystal
+13-24,Special,Bridge,TPartPicker Bridge
+13-25,Special,Star,TPartPicker Star
+13-26,Special,Delta,TPartPicker Delta
+13-27,Special,Resistor Networks,TMacroPicker Resistor Networks

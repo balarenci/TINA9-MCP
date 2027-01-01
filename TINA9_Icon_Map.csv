@@ -1,0 +1,235 @@
+icon_id,tab,category,slot,hint,match,candidates,global_indices
+00-00,0,Basic,0,Ground,name_match,1,0
+00-01,0,Basic,1,Voltage Source,duplicate_name,2,1 92
+00-02,0,Basic,2,Battery,duplicate_name,2,2 93
+00-03,0,Basic,3,Voltage Generator,duplicate_name,2,3 95
+00-04,0,Basic,4,Volt Meter,duplicate_name,2,4 62
+00-05,0,Basic,5,Ampere Meter,duplicate_name,2,5 65
+00-06,0,Basic,6,Resistor,duplicate_name,4,6 597 606 615
+00-07,0,Basic,7,Potentiometer,name_match,1,7
+00-08,0,Basic,8,Capacitor,duplicate_name,4,8 599 608 617
+00-09,0,Basic,9,Inductor,duplicate_name,4,9 601 610 619
+00-10,0,Basic,10,Nonlinear Inductors,inferred_group,2,10 11
+00-11,0,Basic,11,Coupled Inductors,inferred_group,3,12 13 14
+00-12,0,Basic,12,Transformers,inferred_group,5,15 16 17 18 19
+00-13,0,Basic,13,Transmission Lines,inferred_group,2,20 21
+00-14,0,Basic,14,Switch,duplicate_name,2,22 29
+00-15,0,Basic,15,Bulb,name_match,1,23
+00-16,0,Basic,16,Motor,name_match,1,24
+00-17,0,Basic,17,Thermistors,inferred_group,2,25 26
+00-18,0,Basic,18,Fuse,name_match,1,27
+00-19,0,Basic,19,Impedance,duplicate_name,4,28 605 612 621
+01-00,1,Switches,0,Switch,duplicate_name,2,22 29
+01-01,1,Switches,1,Alternate Switch,name_match,1,30
+01-02,1,Switches,2,High-Low Switch,name_match,1,31
+01-03,1,Switches,3,Time-Controlled Switch,name_match,1,32
+01-04,1,Switches,4,Voltage-Controlled Switch,name_match,1,33
+01-05,1,Switches,5,Voltage-Controlled Switch with Hysteresis,name_match,1,34
+01-06,1,Switches,6,Changeover Switch,name_match,1,35
+01-07,1,Switches,7,Open Push Button,name_match,1,36
+01-08,1,Switches,8,Closed Push Button,name_match,1,37
+01-09,1,Switches,9,Changeover Push Button,name_match,1,38
+01-10,1,Switches,10,Hex KeyPad,name_match,1,39
+01-11,1,Switches,11,Hex Key,name_match,1,40
+01-12,1,Switches,12,Ascii Key,name_match,1,41
+01-13,1,Switches,13,Calculator KeyPad,name_match,1,42
+01-14,1,Switches,14,Single pole open relay,name_match,1,43
+01-15,1,Switches,15,Single pole closed relay,name_match,1,44
+01-16,1,Switches,16,Single pole changeover relay,name_match,1,45
+01-17,1,Switches,17,Double pole open relay,name_match,1,46
+01-18,1,Switches,18,Double pole changeover relay,name_match,1,47
+01-19,1,Switches,19,Relay Coils,inferred_group,3,48 49 50
+01-20,1,Switches,20,Relay Switches,inferred_group,3,51 52 53
+01-21,1,Switches,21,Connectors,hint_only,0,
+01-22,1,Switches,22,DIP Switches,inferred_group,7,54 55 56 57 58 59 60
+02-00,2,Meters,0,Voltage Pin,name_match,1,61
+02-01,2,Meters,1,Volt Meter,duplicate_name,2,4 62
+02-02,2,Meters,2,Open Circuit,name_match,1,63
+02-03,2,Meters,3,Volt Arrow,name_match,1,64
+02-04,2,Meters,4,Ampere Meter,duplicate_name,2,5 65
+02-05,2,Meters,5,Current Arrow,name_match,1,66
+02-06,2,Meters,6,Power Meter,name_match,1,67
+02-07,2,Meters,7,Ohmmeter,name_match,1,68
+02-08,2,Meters,8,Impedance Meter,name_match,1,69
+02-09,2,Meters,9,Microphones,inferred_group,2,70 71
+02-10,2,Meters,10,Speaker,name_match,1,72
+02-11,2,Meters,11,Logic Indicator,name_match,1,73
+02-12,2,Meters,12,Logic Indicator2,name_match,1,74
+02-13,2,Meters,13,Oscilloscopes,inferred_group,2,75 76
+02-14,2,Meters,14,Signal analysers,inferred_group,2,77 78
+02-15,2,Meters,15,Network analyser,name_match,1,79
+02-16,2,Meters,16,Multimeters,inferred_group,2,80 81
+02-17,2,Meters,17,TinaLabII,name_match,1,82
+02-18,2,Meters,18,7 Segment Display,name_match,1,83
+02-19,2,Meters,19,Hex Display,name_match,1,84
+02-20,2,Meters,20,Ascii Display,name_match,1,85
+02-21,2,Meters,21,Bus Display,name_match,1,86
+02-22,2,Meters,22,Traffic Light,name_match,1,87
+02-23,2,Meters,23,Display 16-bit,name_match,1,88
+02-24,2,Meters,24,LCD Display,name_match,1,89
+02-25,2,Meters,25,Steady State Trigger,name_match,1,90
+02-26,2,Meters,26,Steady State Sensor,name_match,1,91
+03-00,3,Sources,0,Voltage Source,duplicate_name,2,1 92
+03-01,3,Sources,1,Battery,duplicate_name,2,2 93
+03-02,3,Sources,2,Current Source,name_match,1,94
+03-03,3,Sources,3,Voltage Generator,duplicate_name,2,3 95
+03-04,3,Sources,4,Current Generator,name_match,1,96
+03-05,3,Sources,5,Controlled Sources,inferred_group,9,97 98 99 100 101 102 103 104 105
+03-06,3,Sources,6,Pulse Source,name_match,1,106
+03-07,3,Sources,7,Clock,name_match,1,107
+03-08,3,Sources,8,Pulse Source2,name_match,1,108
+03-09,3,Sources,9,Clock2,name_match,1,109
+03-10,3,Sources,10,Digital Voltage Source,name_match,1,110
+03-11,3,Sources,11,Digital High Source,name_match,1,111
+03-12,3,Sources,12,Digital Low Source,name_match,1,112
+03-13,3,Sources,13,Data Generator 4-bit,name_match,1,113
+03-14,3,Sources,14,Data Generator 8-bit,name_match,1,114
+03-15,3,Sources,15,Digital Crystal,name_match,1,115
+04-00,4,Semiconductors,0,Ideal Op. Amplifier,name_match,1,116
+04-01,4,Semiconductors,1,Operational Amplifier,duplicate_name,2,117 143
+04-02,4,Semiconductors,2,Diode,duplicate_name,2,118 603
+04-03,4,Semiconductors,3,Zener Diode,name_match,1,119
+04-04,4,Semiconductors,4,LEDs,inferred_group,4,120 121 122 123
+04-05,4,Semiconductors,5,Varicap Diode,name_match,1,124
+04-06,4,Semiconductors,6,Schottky Diode,name_match,1,125
+04-07,4,Semiconductors,7,NPN Bipolar Transistor,name_match,1,126
+04-08,4,Semiconductors,8,PNP Bipolar Transistor,name_match,1,127
+04-09,4,Semiconductors,9,NMOS Enhancement-type,duplicate_name,2,128 132
+04-10,4,Semiconductors,10,PMOS Enhancement-type,duplicate_name,2,129 133
+04-11,4,Semiconductors,11,NMOS Depletion-type,duplicate_name,2,130 134
+04-12,4,Semiconductors,12,PMOS Depletion-type,duplicate_name,2,131 135
+04-13,4,Semiconductors,13,4 terminal MOSFETs,inferred_group,4,132 133 134 135
+04-14,4,Semiconductors,14,Junction FET N-channel,name_match,1,136
+04-15,4,Semiconductors,15,Junction FET P-channel,name_match,1,137
+04-16,4,Semiconductors,16,Thyristor,name_match,1,138
+04-17,4,Semiconductors,17,Diac,name_match,1,139
+04-18,4,Semiconductors,18,Triac,name_match,1,140
+04-19,4,Semiconductors,19,Bridge Rectifier,name_match,1,141
+04-20,4,Semiconductors,20,Diode Arrays,hint_only,0,
+04-21,4,Semiconductors,21,Basic IC Packages,inferred_group,11,142 143 144 145 146 147 148 149 150 151 152
+05-00,5,Optoelectronic,0,Photoresistor,name_match,1,153
+05-01,5,Optoelectronic,1,LEDs,inferred_group,4,154 155 156 157
+05-02,5,Optoelectronic,2,Photodiode,name_match,1,158
+05-03,5,Optoelectronic,3,2 Terminal Phototransistor,name_match,1,159
+05-04,5,Optoelectronic,4,3 Terminal Phototransistor,name_match,1,160
+05-05,5,Optoelectronic,5,Solar Cell,name_match,1,161
+05-06,5,Optoelectronic,6,Optocouplers,hint_only,0,
+06-00,6,Spice Macros,0,Operational Amplifiers,hint_only,0,
+06-01,6,Spice Macros,1,Difference Amplifiers,hint_only,0,
+06-02,6,Spice Macros,2,Fully-Differential Amplifiers,hint_only,0,
+06-03,6,Spice Macros,3,Instrumentation Amplifiers,hint_only,0,
+06-04,6,Spice Macros,4,Comparators,hint_only,0,
+06-05,6,Spice Macros,5,Voltage Regulators,hint_only,0,
+06-06,6,Spice Macros,6,Voltage References,hint_only,0,
+06-07,6,Spice Macros,7,Buffers,hint_only,0,
+06-08,6,Spice Macros,8,Current Shunt Monitors,hint_only,0,
+06-09,6,Spice Macros,9,SMPS,hint_only,0,
+06-10,6,Spice Macros,10,Other Components,hint_only,0,
+06-11,6,Spice Macros,11,Timers,hint_only,0,
+06-12,6,Spice Macros,12,Interface,hint_only,0,
+06-13,6,Spice Macros,13,Diodes,hint_only,0,
+06-14,6,Spice Macros,14,NPN Bipolar Transistors,hint_only,0,
+06-15,6,Spice Macros,15,PNP Bipolar Transistors,hint_only,0,
+06-16,6,Spice Macros,16,NPN Darlington Transistors,hint_only,0,
+06-17,6,Spice Macros,17,PNP Darlington Transistors,hint_only,0,
+06-18,6,Spice Macros,18,N-channel MOS,hint_only,0,
+06-19,6,Spice Macros,19,P-channel MOS,hint_only,0,
+06-20,6,Spice Macros,20,N-channel JFET,hint_only,0,
+06-21,6,Spice Macros,21,P-channel JFET,hint_only,0,
+06-22,6,Spice Macros,22,IGBT,hint_only,0,
+06-23,6,Spice Macros,23,Thyristors,hint_only,0,
+06-24,6,Spice Macros,24,Lossy Capacitor,name_match,1,162
+07-00,7,Gates,0,Buffer,name_match,1,163
+07-01,7,Gates,1,3-state Buffer,name_match,1,164
+07-02,7,Gates,2,Inverter,duplicate_name,2,165 555
+07-03,7,Gates,3,Schmidt Inverter,name_match,1,166
+07-04,7,Gates,4,And2 gate,name_match,1,167
+07-05,7,Gates,5,And3 gate,name_match,1,168
+07-06,7,Gates,6,And4 gate,name_match,1,169
+07-07,7,Gates,7,Or2 gate,name_match,1,170
+07-08,7,Gates,8,Or3 gate,name_match,1,171
+07-09,7,Gates,9,Or4 gate,name_match,1,172
+07-10,7,Gates,10,Nand2 gate,name_match,1,173
+07-11,7,Gates,11,Nand3 gate,name_match,1,174
+07-12,7,Gates,12,Nand4 gate,name_match,1,175
+07-13,7,Gates,13,Nor2 gate,name_match,1,176
+07-14,7,Gates,14,Nor3 gate,name_match,1,177
+07-15,7,Gates,15,Nor4 gate,name_match,1,178
+07-16,7,Gates,16,Xor gate,name_match,1,179
+07-17,7,Gates,17,Pull up resistor,name_match,1,180
+07-18,7,Gates,18,Pull up|down resistor,name_match,1,181
+08-00,8,Flip-flops,0,Latch,name_match,1,182
+08-01,8,Flip-flops,1,SR FlipFlop,name_match,1,183
+08-02,8,Flip-flops,2,JK FlipFlop,name_match,1,184
+08-03,8,Flip-flops,3,JK FlipFlop with preset,name_match,1,185
+08-04,8,Flip-flops,4,JK FlipFlop with clear,name_match,1,186
+08-05,8,Flip-flops,5,D FlipFlop,name_match,1,187
+09-00,9,Logic ICs-MCUs,0,Gates,inferred_group,4,188 189 190 191
+09-01,9,Logic ICs-MCUs,1,Flip-flops & Latches,inferred_group,62,192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218 219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237 238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253
+09-02,9,Logic ICs-MCUs,2,Data selectors/multiplexers,inferred_group,50,254 255 256 257 258 259 260 261 262 263 264 265 266 267 268 269 270 271 272 273 274 275 276 277 278 279 280 281 282 283 284 285 286 287 288 289 290 291 292 293 294 295 296 297 298 299 300 301 302 303
+09-03,9,Logic ICs-MCUs,3,Decoders/demultiplexers,inferred_group,34,304 305 306 307 308 309 310 311 312 313 314 315 316 317 318 319 320 321 322 323 324 325 326 327 328 329 330 331 332 333 334 335 336 337
+09-04,9,Logic ICs-MCUs,4,Buffers & Drivers,inferred_group,91,338 339 340 341 342 343 344 345 346 347 348 349 350 351 352 353 354 355 356 357 358 359 360 361 362 363 364 365 366 367 368 369 370 371 372 373 374 375 376 377 378 379 380 381 382 383 384 385 386 387 388 389 390 391 392 393 394 395 396 397 398 399 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 419 420 421 422 423 424 425 426 427 428
+09-05,9,Logic ICs-MCUs,5,Counters,inferred_group,47,429 430 431 432 433 434 435 436 437 438 439 440 441 442 443 444 445 446 447 448 449 450 451 452 453 454 455 456 457 458 459 460 461 462 463 464 465 466 467 468 469 470 471 472 473 474 475
+09-06,9,Logic ICs-MCUs,6,Registers,inferred_group,28,476 477 478 479 480 481 482 483 484 485 486 487 488 489 490 491 492 493 494 495 496 497 498 499 500 501 502 503
+09-07,9,Logic ICs-MCUs,7,Arithmetic circuits,inferred_group,14,504 505 506 507 508 509 510 511 512 513 514 515 516 517
+09-08,9,Logic ICs-MCUs,8,Logic comparators,inferred_group,11,518 519 520 521 522 523 524 525 526 527 528
+09-09,9,Logic ICs-MCUs,9,Memory,inferred_group,3,529 530 531
+09-10,9,Logic ICs-MCUs,10,Digital Multivibrators,inferred_group,2,532 533
+09-11,9,Logic ICs-MCUs,11,MCU,hint_only,0,
+10-00,10,AD/DA-555,0,Ideal ADC,hint_only,0,
+10-01,10,AD/DA-555,1,Ideal DAC,hint_only,0,
+10-02,10,AD/DA-555,2,Real AD DA,hint_only,0,
+10-03,10,AD/DA-555,3,555 Timer,name_match,1,534
+11-00,11,RF,0,Microstrip,name_match,1,535
+11-01,11,RF,1,Microstrip Open Ended,name_match,1,536
+11-02,11,RF,2,Microstrip Shorted,name_match,1,537
+11-03,11,RF,3,NPN RF Bipolar Transistors,hint_only,0,
+11-04,11,RF,4,PNP RF Bipolar Transistors,hint_only,0,
+11-05,11,RF,5,RF Capacitors,hint_only,0,
+11-06,11,RF,6,RF Inductors 2P,hint_only,0,
+11-07,11,RF,7,RF Inductors 1P,hint_only,0,
+11-08,11,RF,8,GaAsFET,hint_only,0,
+11-09,11,RF,9,Pin Diode 1P,hint_only,0,
+11-10,11,RF,10,Pin Diode 2P,hint_only,0,
+11-11,11,RF,11,Switching Diode,hint_only,0,
+11-12,11,RF,12,RF Varicap Diode,hint_only,0,
+12-00,12,Analog Control,0,Lag blocks,inferred_group,2,538 540
+12-01,12,Analog Control,1,Second order lag blocks,inferred_group,4,539 541 542 543
+12-02,12,Analog Control,2,Controllers,inferred_group,8,544 545 546 547 548 549 550 551
+12-03,12,Analog Control,3,Dead time blocks,inferred_group,2,552 553
+12-04,12,Analog Control,4,Add Sub Mult Div,inferred_group,10,554 555 556 557 558 559 560 561 562 563
+12-05,12,Analog Control,5,Nonlinear blocks,inferred_group,7,564 565 566 567 568 569 570
+12-06,12,Analog Control,6,VCO,name_match,1,571
+12-07,12,Analog Control,7,SVCO,name_match,1,572
+12-08,12,Analog Control,8,TVCO,name_match,1,573
+12-09,12,Analog Control,9,SQVCO,name_match,1,574
+13-00,13,Special,0,Jumper,name_match,1,575
+13-01,13,Special,1,Macro Pin,name_match,1,576
+13-02,13,Special,2,Real time measurement point,name_match,1,577
+13-03,13,Special,3,Inductive Coupling,name_match,1,578
+13-04,13,Special,4,Magnetic core,name_match,1,579
+13-05,13,Special,5,Variable Capacitor,duplicate_name,4,580 600 609 618
+13-06,13,Special,6,Variable Inductor,duplicate_name,4,581 602 611 620
+13-07,13,Special,7,Charged Capacitor,name_match,1,582
+13-08,13,Special,8,Energy Storing Inductor,name_match,1,583
+13-09,13,Special,9,Initial Condition1,name_match,1,584
+13-10,13,Special,10,Initial Condition2,name_match,1,585
+13-11,13,Special,11,Nodeset1,name_match,1,586
+13-12,13,Special,12,Nodeset2,name_match,1,587
+13-13,13,Special,13,Vacuum Tubes,hint_only,0,
+13-14,13,Special,14,Stepper Motor,name_match,1,588
+13-15,13,Special,15,Quartz Crystal,hint_only,0,
+13-16,13,Special,16,Z matrix,name_match,1,589
+13-17,13,Special,17,G matrix,name_match,1,590
+13-18,13,Special,18,H matrix,name_match,1,591
+13-19,13,Special,19,K matrix,name_match,1,592
+13-20,13,Special,20,A matrix,name_match,1,593
+13-21,13,Special,21,B matrix,name_match,1,594
+13-22,13,Special,22,S matrix,name_match,1,595
+13-23,13,Special,23,Two-pole with S parameter,name_match,1,596
+13-24,13,Special,24,Bridge,hint_only,0,
+13-25,13,Special,25,Star,hint_only,0,
+13-26,13,Special,26,Delta,hint_only,0,
+13-27,13,Special,27,Resistor Networks,hint_only,0,
+13-28,13,Special,28,Mounting Hole,name_match,1,622
+13-29,13,Special,29,FPGA Pin,name_match,1,623

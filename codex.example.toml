@@ -1,0 +1,9 @@
+# Example only. Point command at the extracted file.
+[mcp_servers.tina9]
+command = 'D:\Tools\TINA9-MCP\TINA9-MCP.exe'
+args = []
+startup_timeout_sec = 30
+tool_timeout_sec = 180
+
+[mcp_servers.tina9.env]
+TINA9_WORKSPACE = 'D:\TINA9_Test'
