@@ -65,6 +65,7 @@ def dialog_for(pattern):
 def filebox(path,save=False):
  w=wait(lambda:dialog_for(r'save|export|as text|另存|保存|导出' if save else r'open|打开'),'No file dialog')
  time.sleep(.4)
+ require(visible(w) and u.GetForegroundWindow()==w and u.IsWindowEnabled(w),'File dialog lost focus')
  edits=[k for k in children(w) if caption(k,1).lower()=='edit']
  preferred=[k for k in edits if u.GetDlgCtrlID(k)==1148 or u.GetDlgCtrlID(u.GetParent(k))==1148]
  if preferred:edits=preferred
@@ -73,10 +74,14 @@ def filebox(path,save=False):
  def send(m,n,p):
   result=c.c_size_t()
   if not u.SendMessageTimeoutW(e,m,n,p,2,3000,c.byref(result)):raise c.WinError(c.get_last_error())
+ require(enabled(e,w) and u.GetForegroundWindow()==w and visible(e),'File field unavailable')
+ if save:require(not Path(path).exists(),'Destination exists. Do not overwrite.')
  send(12,0,c.c_wchar_p(str(path)))
  s=c.create_unicode_buffer(1024);send(13,len(s),s)
  require(s.value==str(path),'Filename readback failed')
  log('File',s.value)
+ require(visible(w) and u.GetForegroundWindow()==w and enabled(e,w),'File dialog changed')
+ if save:require(not Path(path).exists(),'Destination appeared. Do not overwrite.')
  button(w)
  wait(lambda:not u.IsWindowVisible(w),'File dialog still open')
 def chart(w):

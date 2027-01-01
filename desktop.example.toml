@@ -1,0 +1,12 @@
+# Point command at your unpacked EXE. Start Desktop.cmd on the same Windows desktop.
+# For status and result queries only, remove "--allow-control" from args.
+[mcp_servers.tina9_desktop]
+command = 'D:\Tools\TINA9-MCP\TINA9-MCP.exe'
+args = ["--desktop-client", "--allow-control"]
+startup_timeout_sec = 30
+tool_timeout_sec = 180
+
+# Optional. Set the same local directory for Desktop.cmd and this client.
+# Without an override both use %LOCALAPPDATA%\TINA9-MCP\desktop.
+# [mcp_servers.tina9_desktop.env]
+# TINA9_DESKTOP_DIR = 'D:\TINA9_Desktop'

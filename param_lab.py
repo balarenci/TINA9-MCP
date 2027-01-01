@@ -3,6 +3,7 @@ from pathlib import Path
 import csv,time,os,json,tempfile,hashlib,re,traceback
 from decimal import Decimal
 import batch as B,lab as L,winui as ui,parts,picker
+import param_diagnostics as diag
 u=ui.u
 base=Path(__file__).resolve().parent
 def table(name):
@@ -16,8 +17,11 @@ def plan(a):
     ui.require(d.keys()==ics.keys(),'Incomplete inventory')
     ids=a.get('query','').split() or list(d)
     ui.require(len(ids)==len(set(ids)) and set(ids)<=d.keys(),'Invalid icon list')
-    ui.require(not a.get('value') or len(ids)==1,'One target per component')
-    return [dict(ics[i],**d[i]) for i in ids]
+    ui.require((not a.get('value') and 'model' not in a) or len(ids)==1,'One target per component')
+    items=[dict(ics[i],**d[i]) for i in ids]
+    if len(items)==1:
+        items[0]['diagnostics']=diag.configure(items[0],table('field_profiles.csv')[ids[0]],a)
+    return items
 def same(v,w):
     if not v or not w:return False
     if v.strip()==w.strip():return True
@@ -74,27 +78,42 @@ def enter(h,k,old,new,row):
 def suffix(t):return t.split(' - ',1)[-1].strip()
 def read_at(w,p,out,r,stage):
     h=dialog(w,p)
-    if not h:return ''
+    if not h:
+        r['read_error']=stage+'_dialog_missing'
+        return ''
     title=ui.caption(h)
     r[stage+'_title']=title
-    if ui.caption(h,1)!='TSchPropertyEditor' or suffix(title)!=suffix(r['dialog']):
+    if ui.caption(h,1)!='TSchPropertyEditor' or suffix(title)!=suffix(r['dialog']) or not diag.identity(r,title):
+        r['read_error']=stage+'_identity_mismatch'
         B.close(w,p,h);return ''
+    if r.get('expected_shape'):
+        shape=locate(h,3)
+        r[stage+'_shape']=shape[1] if shape else None
+        if not shape or shape[1]!=r['expected_shape']:
+            r['read_error']=stage+'_shape_mismatch'
+            B.close(w,p,h);return ''
     data=locate(h,r['row'])
     picker.shot(h,out/(stage+'.png'))
     value=data[1] if data else ''
+    if not data:r['read_error']=stage+'_row_missing'
+    elif not value:r['read_error']=stage+'_value_empty'
+    elif r['kind']=='label' and title.partition(' - ')[0]!=value:
+        r['read_error']=stage+'_label_title_mismatch'
+        value=''
     if r.get('kind') in ('complex','relay','timing'):
         import nested
         value=nested.complex_value(h,data[0],out,r,stage) if data and value==r.get('parent_expected','Complex') else ''
     B.close(w,p,h)
     return value
-def label_data(h,r,out,reason):
+def label_data(h,r,out,reason,explicit=''):
     r.update(original_field=r.get('field',''),original_value=r.get('before',''),original_reason=reason)
     picker.shot(h,out/'original.png')
     kv=locate(h,0)
-    if not kv or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_.+-]{0,26}',kv[1]):return
+    if not kv or not diag.LABEL.fullmatch(kv[1]) or kv[1]!=r['dialog'].partition(' - ')[0]:return
     old=kv[1];new=re.sub(r'\d+$','',old)+'87'
-    if r['icon_id']=='00-00' and old=='GND1':new='REF1'
     if new==old:new=re.sub(r'\d+$','',old)+'88'
+    if explicit:new=explicit
+    if new==old or not diag.LABEL.fullmatch(new):return
     r.update(field='Label',row=0,kind='label',before=old,target=new)
     return kv
 def capacitor_string(old):
@@ -113,19 +132,36 @@ def edit(w,p,out,r,profile,custom):
     if not h:
         r.update(status='unsupported',error='Properties unavailable');return False
     title=ui.caption(h)
-    if ui.caption(h,1)!='TSchPropertyEditor' or suffix(title)!=suffix(r['dialog']):
+    if ui.caption(h,1)!='TSchPropertyEditor' or suffix(title)!=suffix(r['dialog']) or not diag.identity(r,title):
         r.update(status='unsupported',error='Different property dialog: '+title)
         B.close(w,p,h);return False
     r.update(dialog=title,field=profile['field'],row=int(profile['row']),kind=profile['kind'],target=custom or profile['target'])
     kv=locate(h,r['row'])
     r['before']=kv[1] if kv else ''
-    if profile['kind']=='unsupported' and r['field']=='SubCkt-(Shape)' and kv and not custom:
+    if diag.shape_profile(profile):
+        if not kv or kv[1]!=profile['expected'] or not r.get('expected_model'):
+            r.update(status='unsupported',error='Model or shape mismatch',read_error='before_shape_mismatch')
+            B.close(w,p,h);return False
         r['shape']=kv[1]
         extra=locate(h,5)
         picker.shot(h,out/'macro_row.png')
         r['macro_parameters']=extra[1] if extra else None
         profile=dict(profile,note=('SubCkt-Parameters not editable in property grid' if not extra else 'SubCkt-Parameters empty' if not extra[1] else 'SubCkt-Parameters needs explicit mapping'))
-        kv=locate(h,3)
+        if custom and not custom.startswith('Label='):
+            target=diag.replace_first(r['macro_parameters'],custom)
+            if not target:
+                r.update(status='read_only',error='Unavailable, mismatched or unchanged macro first term',
+                         read_error='macro_row_missing' if not extra else 'macro_empty' if not extra[1] else 'macro_term_mismatch')
+                B.close(w,p,h);return False
+            kv=extra
+            profile=dict(profile,kind='text',field='SubCkt-Parameters',row='5',expected=kv[1],target=target)
+            r.update(row=5,kind='text',field=profile['field'],before=kv[1],target=target)
+        else:kv=locate(h,3)
+    if custom.startswith('Label='):
+        kv=label_data(h,r,out,'Explicit label request',custom[6:])
+        if not kv:
+            r.update(status='read_only',error='Missing, unchanged or mismatched label')
+            B.close(w,p,h);return False
     if r['icon_id']=='06-24' and kv:
         new=capacitor_string(kv[1])
         if new:
@@ -140,7 +176,7 @@ def edit(w,p,out,r,profile,custom):
         nested.probe(h,kv[0],out,r)
     expected=adjust_target(r,profile,custom)
     why=''
-    if child_ok:pass
+    if child_ok or r['kind']=='label':pass
     elif r['kind'] not in ('numeric','enum','text','catalog') or not r['target']:why=profile.get('note') or 'No supported direct field'
     elif not kv or not same(kv[1],expected):why='Reference value or row differs'
     elif same(kv[1],r['target']):why='Unchanged target'
@@ -152,7 +188,7 @@ def edit(w,p,out,r,profile,custom):
     if not child_ok:picker.shot(h,out/'before.png')
     k,old=kv
     if child_ok:ok=True
-    elif r['icon_id'] in nested.MACRO and r['kind']=='text':
+    elif (r['icon_id'] in nested.MACRO or r.get('expected_model')) and r['kind']=='text':
         reason='Macro Parameter Editor value not confirmed'
         ok=nested.macro_value(h,k,out,r)
     elif r['kind'] in ('enum','catalog'):
@@ -212,7 +248,7 @@ def persist(w,p,out,r):
     r['reopened']=read_at(w,other,out,r,'reopen')
     after=other.read_bytes()
     (out/'reopened.TSC').write_bytes(after)
-    if data==after and same(r['reopened'],r['target']) and same(r['after'],r['reopened']) and not same(r['before'],r['reopened']):
+    if data==after and same(r['reopened'],r['target']) and same(r['after'],r['reopened']) and not same(r['before'],r['reopened']) and not diag.verification_error(r):
         r['status']='label_only' if r['kind']=='label' else 'passed'
     else:r.update(status='failed',error='Disk round-trip mismatch')
     checkpoint(out,r)
@@ -220,6 +256,7 @@ def persist(w,p,out,r):
     ui.wait(lambda:project(w,p),'Scratch page not active after closing copy',4)
     L.current(w,p)
 def checkpoint(out,r):
+    r['diagnosis']=diag.diagnosis(r)
     tmp=out/'result.tmp'
     tmp.write_text(json.dumps(r,ensure_ascii=False,indent=2),'utf8')
     tmp.replace(out/'result.json')
@@ -231,7 +268,8 @@ def _run(w,items,root,a):
         reply=dict(count=len(seq),preview='New isolated schematic. Reopen saved copy for verification.')
         if len(seq)==1:
             profile=table('field_profiles.csv')[seq[0]['icon_id']]
-            reply.update(profile=profile,model=seq[0]['model'],requested=custom or profile['target'])
+            reply.update(profile=profile,model=seq[0]['model'],requested=custom or profile['target'],
+                         diagnostics=seq[0]['diagnostics'])
         return reply
     root.mkdir(parents=True,exist_ok=True)
     p=L.create(w,root)
@@ -242,6 +280,9 @@ def _run(w,items,root,a):
         profile=table('field_profiles.csv')[key]
         out=Path(tempfile.mkdtemp(prefix='Case_'+key+'_',dir=root))
         r={k:i[k] for k in ('icon_id','hint','category','model','dialog')}
+        r['request_mode']=i.get('diagnostics',{}).get('mode','automatic')
+        if diag.shape_profile(profile):
+            r.update(expected_model=i['model'],expected_shape=profile['expected'])
         r.update(folder=out.name,status='running',lab=p.parent.name)
         (out/'start.json').write_text(json.dumps(r),'utf8')
         ui.log('Start',key,r['hint'],r['model'])

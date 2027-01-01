@@ -11,9 +11,10 @@ import os
 from pathlib import Path
 import re
 import tempfile
+import param_diagnostics as diag
 
 BASE = Path(__file__).resolve().parent
-REPORT = 'TINA9_Parameters_V027'
+REPORT = 'TINA9_Parameters_V028'
 IMAGES = (('before', '修改前'), ('after', '修改后'), ('reopen', '重开后'), ('original','原字段'),
           ('macro_row','宏参数栏'), ('macro_changed','宏参数修改'), ('choice_open','选项列表'),
           ('catalog_selected','目录选择'),('pin_selected','引脚选择'), ('edited','嵌套编辑器写入'))
@@ -24,6 +25,7 @@ STATES = {
 }
 COLUMNS = (
     'icon_id category hint model dialog field row kind before target after reopened '
+    'request_mode expected_model picker expected_shape shape after_shape reopen_shape read_error diagnosis '
     'original_field original_value original_reason macro_parameters parent_expected after_title reopen_title hint_verified place selection status raw_status passed changed write_match reopen_match files_match '
     'audit error cleanup_error attempts folder lab tsc sha256 saved_sha256 reopened_sha256 screenshots time'
 ).split()
@@ -83,6 +85,9 @@ def assess(row, directory):
     row['write_match'] = int(bool(target and after and same(target, after)))
     row['reopen_match'] = int(bool(after and opened and same(after, opened)))
     reasons = []
+    issue=diag.verification_error(row)
+    if issue:
+        reasons.append(issue)
     if not all((before, target, after, opened)):
         reasons.append('读数或目标值缺失')
     elif not row['changed'] or same(before, opened):
@@ -162,6 +167,7 @@ def collect(base,run_path=None):
                    .strftime('%Y-%m-%d %H:%M:%S') if rank else ''))
         directory = run/row['folder'] if rank else None
         assess(row, directory)
+        row['diagnosis']=diag.diagnosis(row)
         if directory:
             row['screenshots'] = ' '.join(stem for stem, _ in IMAGES
                     if image_path(directory, stem))
@@ -197,7 +203,7 @@ def summary(rows, warnings):
     for r in rows:
         groups[r['category']].append(r)
     totals = tally(rows)
-    return dict(version='0.2.7', **totals, status_counts={s: totals[s] for s in STATES},
+    return dict(version='0.2.8', **totals, status_counts={s: totals[s] for s in STATES},
                 categories={k:tally(g) for k,g in groups.items()}, warnings=warnings)
 
 
@@ -232,7 +238,7 @@ table{border-collapse:collapse;width:100%;background:white}td,th{text-align:righ
 @media(max-width:820px){main{padding:10px}nav{position:static}header{display:none}summary{grid-template-columns:1fr 1fr;gap:6px}
 summary span:before{content:attr(data-label);display:block;color:#52677a;font-size:12px}.photos{grid-template-columns:1fr}}
 </style><body><main>
-<small>TINA9 MCP　/　V0.2.7</small><h1>参数保存与重开测试</h1>
+<small>TINA9 MCP　/　V0.2.8</small><h1>参数保存与重开测试</h1>
 <p>每个图标按最新一份结果统计。只有原记录通过、参数发生改变、修改后和重开后都读到目标值，且两份工程与记录的 SHA-256 一致，才计入通过。位号测试单列。非空字段读数可能是模型名称或外形标识。每个图标测试一个代表型号和一个字段，射频表只改顶部实部。测试值用于检查保存功能，不作电路设计建议。未记录的入口不沿用旧版本读数。</p>
 """
 
@@ -282,6 +288,7 @@ def details(run, r):
     yield '<dl>'
     for key, label in [('dialog','属性标题'), ('row','行号'), ('kind','参数类型'), ('raw_status','原始状态'),
                        ('attempts','结果记录数'), ('time','结果文件时间'), ('folder','实际测试目录'),
+                       ('diagnosis','诊断'), ('expected_model','指定型号'), ('shape','初始外形'), ('after_shape','修改后外形'), ('reopen_shape','重开后外形'),
                        ('after_title','修改后标题'), ('reopen_title','重开后标题'), ('selection','选型方式'), ('original_field','原字段'), ('original_value','原读数'), ('original_reason','改测位号的原因'), ('lab','原测试页'), ('cleanup_error','清理异常'), ('tsc','记录中的工程'), ('audit','核对说明'), ('error','原始备注或异常'),
                        ('sha256','记录的 SHA-256'), ('saved_sha256','saved.TSC 的 SHA-256'),
                        ('reopened_sha256','reopened.TSC 的 SHA-256')]:
